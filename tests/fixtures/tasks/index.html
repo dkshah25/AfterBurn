@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <title>Team tasks</title>
+  <h1>Team tasks</h1>
+  <button>Show open tasks</button>
+  <p>All tasks</p>
+  <ul>
+    <li data-state="open">Draft agenda</li>
+    <li data-state="done">Book room</li>
+  </ul>
+  <script>
+    document.querySelector("button").onclick = () => {
+      document.querySelector("p").textContent = "Open tasks";
+      for (const item of document.querySelectorAll("li")) {
+        item.hidden = item.dataset.state === "open";
+      }
+    };
+  </script>
+</html>

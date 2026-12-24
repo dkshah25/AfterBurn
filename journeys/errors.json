@@ -1,0 +1,17 @@
+{
+  "name": "Deliberate browser errors",
+  "origin": "http://127.0.0.1:4286",
+  "steps": [
+    {
+      "action": "navigate",
+      "path": "/#error"
+    },
+    {
+      "action": "visible",
+      "text": "Cannot load notes"
+    },
+    {
+      "action": "clean"
+    }
+  ]
+}

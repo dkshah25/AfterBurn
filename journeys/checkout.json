@@ -1,0 +1,44 @@
+{
+  "name": "Apply SAVE20 at checkout",
+  "origin": "http://127.0.0.1:4173",
+  "steps": [
+    {
+      "action": "navigate",
+      "path": "/"
+    },
+    {
+      "action": "visible",
+      "text": "Total $100.00"
+    },
+    {
+      "action": "fill",
+      "label": "Discount code",
+      "value": "SAVE20"
+    },
+    {
+      "action": "click",
+      "role": "button",
+      "name": "Apply"
+    },
+    {
+      "action": "visible",
+      "text": "Total $80.00"
+    },
+    {
+      "action": "click",
+      "role": "button",
+      "name": "Confirm order"
+    },
+    {
+      "action": "url",
+      "path": "/#receipt"
+    },
+    {
+      "action": "visible",
+      "text": "Order confirmed · $80.00"
+    },
+    {
+      "action": "screenshot"
+    }
+  ]
+}

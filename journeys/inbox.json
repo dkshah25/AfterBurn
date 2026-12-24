@@ -1,0 +1,31 @@
+{
+  "name": "Save a note",
+  "origin": "http://127.0.0.1:4286",
+  "steps": [
+    {
+      "action": "navigate",
+      "path": "/"
+    },
+    {
+      "action": "visible",
+      "text": "No notes yet"
+    },
+    {
+      "action": "fill",
+      "label": "Subject",
+      "value": "Map trail"
+    },
+    {
+      "action": "click",
+      "role": "button",
+      "name": "Save note"
+    },
+    {
+      "action": "visible",
+      "text": "Note saved"
+    },
+    {
+      "action": "screenshot"
+    }
+  ]
+}

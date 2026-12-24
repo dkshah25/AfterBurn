@@ -1,0 +1,86 @@
+{
+  "name": "Create a work note with synthetic inputs",
+  "origin": "http://127.0.0.1:4286",
+  "steps": [
+    {
+      "action": "navigate",
+      "path": "/"
+    },
+    {
+      "action": "disabled",
+      "role": "button",
+      "name": "Save note",
+      "disabled": true
+    },
+    {
+      "action": "key",
+      "key": "Tab"
+    },
+    {
+      "action": "focused",
+      "role": "textbox",
+      "name": "Subject"
+    },
+    {
+      "action": "fill",
+      "label": "Subject",
+      "value": "Map trail"
+    },
+    {
+      "action": "value",
+      "label": "Subject",
+      "value": "Map trail"
+    },
+    {
+      "action": "select",
+      "label": "Folder",
+      "option": "Work"
+    },
+    {
+      "action": "check",
+      "label": "Pin note"
+    },
+    {
+      "action": "uncheck",
+      "label": "Pin note"
+    },
+    {
+      "action": "upload",
+      "label": "Attachment",
+      "filename": "note.txt",
+      "content": "Synthetic trail note"
+    },
+    {
+      "action": "click",
+      "role": "button",
+      "name": "Save note"
+    },
+    {
+      "action": "hidden",
+      "text": "No notes yet"
+    },
+    {
+      "action": "count",
+      "role": "listitem",
+      "count": 1
+    },
+    {
+      "action": "text",
+      "role": "status",
+      "text": "Note saved"
+    },
+    {
+      "action": "visible",
+      "text": "Map trail / Work"
+    },
+    {
+      "action": "layout"
+    },
+    {
+      "action": "clean"
+    },
+    {
+      "action": "screenshot"
+    }
+  ]
+}

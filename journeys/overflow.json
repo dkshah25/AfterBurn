@@ -1,0 +1,18 @@
+{
+  "name": "Deliberate mobile overflow",
+  "origin": "http://127.0.0.1:4286",
+  "steps": [
+    {
+      "action": "navigate",
+      "path": "/#overflow"
+    },
+    {
+      "action": "viewport",
+      "width": 360,
+      "height": 800
+    },
+    {
+      "action": "layout"
+    }
+  ]
+}

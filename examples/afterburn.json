@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "app": {
+    "command": "node",
+    "args": [
+      "examples/inbox.mjs"
+    ],
+    "origin": "http://127.0.0.1:4286",
+    "readyPath": "/",
+    "startupMs": 5000
+  }
+}

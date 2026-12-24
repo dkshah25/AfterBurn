@@ -1,0 +1,13 @@
+{
+  "name": "Missing button label",
+  "origin": "http://127.0.0.1:4286",
+  "steps": [
+    {
+      "action": "navigate",
+      "path": "/#unnamed"
+    },
+    {
+      "action": "accessibility"
+    }
+  ]
+}

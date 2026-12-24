@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.afterburn/
+*.tgz
+.env*
+*.tsbuildinfo
+.npmrc
+.mcp.json
+.claude/settings.local.json
+.codex/config.toml
+.agents/skills/
+afterburn.json
+!examples/afterburn.json
+

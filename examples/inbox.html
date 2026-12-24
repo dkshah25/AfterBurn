@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Field notes</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:28px;max-width:600px;background:#f6f6ef;color:#17332d;font:18px system-ui}main{background:white;padding:20px;border-radius:12px}button,input,select{max-width:100%;font:inherit;padding:6px;margin:6px 0}label{display:block}button{color:white;background:#194439;border:0;border-radius:5px;padding:10px}button:disabled{background:#ddd;color:#333}:focus-visible{outline:3px solid #943211}small{color:#4a6158}</style></head>
+<body><main><small>FIELD NOTES / INBOX</small><h1>New note</h1>
+<label>Subject <input id="subject"></label>
+<label for="folder">Folder</label><select id="folder"><option>Home</option><option>Work</option></select>
+<label><input id="pin" type="checkbox"> Pin note</label>
+<label>Attachment <input id="attachment" type="file"></label>
+<button disabled>Save note</button>
+<p role="status">No notes yet</p><ul></ul></main>
+<script>
+const title=document.querySelector('#subject'),button=document.querySelector('button'),statusLine=document.querySelector('p')
+title.oninput=()=>button.disabled=!title.value.trim()
+button.onclick=()=>{
+const item=document.createElement('li')
+item.textContent=title.value+' / '+document.querySelector('select').value
+document.querySelector('ul').append(item)
+statusLine.textContent='Note saved'
+}
+switch(location.hash){
+case '#error':statusLine.textContent='Cannot load notes';console.error('Fixture error');fetch('/missing');break
+case '#loading':statusLine.textContent='Loading notes';break
+case '#overflow':document.querySelector('main').style.width='900px';break
+case '#unnamed':button.textContent='';button.disabled=false;break
+}
+</script></body></html>
