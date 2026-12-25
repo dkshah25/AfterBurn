@@ -75,6 +75,16 @@ test("managed readiness, ownership, build mismatch and retention", async (t) => 
   assert.equal((await cmd(0, "prune", a.id)).linked.length, 1);
   await cmd(2, "prune", a.id, "--confirm");
   assert.equal((await cmd(0, "prune", b.id, "--confirm")).deleted, true);
+  assert.equal((await cmd(0, "prune", a.id)).linked.length, 0);
+  const runDir = join(cwd, ".afterburn", "runs", a.id);
+  const runFile = join(runDir, "run.json");
+  const runBefore = readFileSync(runFile, "utf8");
+  const unexpected = join(runDir, "unexpected.txt");
+  writeFileSync(unexpected, "harmless synthetic file");
+  const refused = await cmd(2, "prune", a.id, "--confirm");
+  assert.match(refused.error, /Unexpected artifact; refusing deletion/);
+  assert.equal(readFileSync(unexpected, "utf8"), "harmless synthetic file");
+  assert.equal(readFileSync(runFile, "utf8"), runBefore);
   const config = configSchema.parse({
     version: 1,
     app: { ...app, readyPath: "/missing", startupMs: 600 },
