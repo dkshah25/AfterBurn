@@ -4,6 +4,76 @@ import { z } from "zod";
 import { commands, invoke } from "./core.js";
 import { file, id } from "./model.js";
 import { message, version } from "./engine.js";
+const INJECTION_RE =
+  /(ignore\s+(all\s+)?previous\s+instructions|system\s*:|<\|im_start\|>|<script)/i;
+function sanitizeText(s: string): string {
+  const escaped = s.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return INJECTION_RE.test(s)
+    ? `[UNTRUSTED_OBSERVED_DATA] ${escaped} [/UNTRUSTED_OBSERVED_DATA]`
+    : escaped;
+}
+const UNTRUSTED_KEYS = new Set(["logs", "error", "observed", "text"]);
+function sanitizeValue(v: unknown, key?: string): unknown {
+  if (typeof v === "string")
+    return key && UNTRUSTED_KEYS.has(key) ? sanitizeText(v) : v;
+  if (Array.isArray(v)) return v.map((item) => sanitizeValue(item, key));
+  if (v && typeof v === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, val] of Object.entries(v)) out[k] = sanitizeValue(val, k);
+    return out;
+  }
+  return v;
+}
+const annotations = {
+  doctor: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+  validate: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+  compare: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+  artifact: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+  get: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+  report: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+  run: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+  replay: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+} as const;
 const descriptions = {
   validate: "Validate a workspace journey without execution",
   compare: "Compare two recorded UUIDs (id before, other after)",
@@ -30,7 +100,11 @@ export async function serve() {
               : z.strictObject({ id });
     server.registerTool(
       cmd,
-      { description: descriptions[cmd], inputSchema },
+      {
+        description: descriptions[cmd],
+        inputSchema,
+        annotations: annotations[cmd],
+      },
       async (args, extra) => {
         try {
           const result = await invoke(
@@ -58,9 +132,12 @@ export async function serve() {
                 },
               ],
             };
+          const safeResult = sanitizeValue(result) as Record<string, unknown>;
           return {
-            structuredContent: { ...result },
-            content: [{ type: "text" as const, text: JSON.stringify(result) }],
+            structuredContent: { ...safeResult },
+            content: [
+              { type: "text" as const, text: JSON.stringify(safeResult) },
+            ],
           };
         } catch (e) {
           return {

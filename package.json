@@ -33,6 +33,7 @@
     "dist/visual.js",
     "journeys/quality.json",
     "journeys/keyboard.json",
+    "journeys/reverse-tab.json",
     "journeys/accessibility.json",
     "journeys/unnamed.json",
     "journeys/overflow.json",

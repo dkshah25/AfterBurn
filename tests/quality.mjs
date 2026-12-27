@@ -55,7 +55,13 @@ test(
       write(file, read(file).replace("127.0.0.1:4286", "127.0.0.1:" + port));
       return command(code, "run", file, "--managed", ...args);
     }
-    for (const name of ["quality", "keyboard", "states", "accessibility"])
+    for (const name of [
+      "quality",
+      "keyboard",
+      "reverse-tab",
+      "states",
+      "accessibility",
+    ])
       assert.equal(run(name).status, "passed");
     for (const [name, reason] of [
       ["unnamed", /button-name/],

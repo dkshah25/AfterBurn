@@ -62,6 +62,14 @@ A cooperating app can return `X-Afterburn-Build` on explicit navigate responses.
 
 The workspace SHA-256 includes relative file names and file digests at start and finish, including untracked files, excluding links, .git, .afterburn, node_modules, dist, coverage, .env-prefixed and .tgz entries. Git HEAD and dirty status are optional. Filesystem separators and local settings can change a digest. A matching ID is cooperative evidence only. A stale disk snapshot cannot establish what is running. Rebuild or restart and verify independently.
 
+Worked example with the inbox fixture (`examples/inbox.mjs` + `journeys/inbox.json`) and synthetic `expectedBuild` values:
+
+| Scenario | `X-Afterburn-Build` | `expectedBuild` | `build.status` | Exit code |
+|---|---|---|---|---|
+| Missing required header | *(absent)* | `build-001` | `missing` | `1` |
+| Mismatched ID | `build-000` | `build-001` | `mismatch` | `1` |
+| Matching cooperative ID | `build-001` | `build-001` | `match` | `0` |
+
 ## Journey format
 
 Use a JSON object with name, origin and steps. See [the controls example](../journeys/quality.json). Single-level journeys/ filenames begin with an alphanumeric character and contain letters, digits, spaces, underscores or hyphens plus .json. Limit 64 KiB, 2–30 steps. Start with navigate and include an assertion. Only canonical HTTP(S) origins on localhost, 127.0.0.1 or [::1], without a trailing slash. No remote opt-in in this release. Paths start with one slash. No executable steps.

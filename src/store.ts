@@ -59,6 +59,48 @@ export function get(key: string) {
   if (r.id !== key) throw Error("Run identity mismatch");
   return r;
 }
+export function failureFingerprint(r: ReturnType<typeof get>) {
+  const idx = r.results.findIndex((s) => s.status === "failed");
+  if (idx === -1) return null;
+  const failed = r.results[idx];
+  const stepDef = r.journey.steps[idx];
+  return createHash("sha256")
+    .update(
+      JSON.stringify([
+        r.journey.name,
+        idx + 1,
+        stepDef?.action ?? "",
+        failed.error ?? "",
+      ]),
+    )
+    .digest("hex");
+}
+export function manifest(key: string) {
+  const dir = safe(parts(key));
+  const files: Record<string, string> = {};
+  for (const name of readdirSync(dir).sort()) {
+    if (name === "manifest.json") continue;
+    const p = join(dir, name);
+    if (lstatSync(p).isFile()) {
+      files[name] = createHash("sha256").update(readFileSync(p)).digest("hex");
+    }
+  }
+  return { id: key, algorithm: "sha256" as const, files };
+}
+export function handoffExport(key: string) {
+  const r = get(key);
+  const failedStep = r.results.find((s) => s.status === "failed") ?? null;
+  return {
+    version: 1 as const,
+    id: r.id,
+    journey: r.journey.name,
+    status: r.status,
+    expectedBuild: r.build ?? null,
+    failedStep,
+    fingerprint: failureFingerprint(r),
+    manifest: manifest(key),
+  };
+}
 export function picture(key: string, name: string) {
   if (!/^step-\d+\.png$/.test(name)) throw Error("Invalid screenshot");
   return read([...parts(key), name], 8000000).toString("base64");

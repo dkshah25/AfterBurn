@@ -15,6 +15,8 @@ afterburn run journeys/name.json   Run a loopback journey and save evidence
 afterburn get UUID                 Read a stored run
 afterburn replay UUID              Run identical steps and compare
 afterburn report UUID              Write another HTML and JSON receipt
+afterburn manifest UUID            Compute SHA-256 manifest of run artifacts
+afterburn handoff UUID             Export portable cross-agent handoff packet
 afterburn mcp                      Serve MCP over stdio
 
 run/replay/matrix accept --managed to start a reviewed app, --timeout=MS (250..15000), --video.
@@ -34,7 +36,7 @@ try {
   for (const flag of flags)
     if (!(
       ((cmd === "run" || cmd === "replay" || cmd === "matrix") &&
-        /^--(managed|video|timeout=\d+)$/.test(flag)) ||
+        /^--(managed|video|stop-on-fail|timeout=\d+)$/.test(flag)) ||
       (cmd === "prune" && flag === "--confirm")
     ))
       throw Error("Invalid flag " + flag);
@@ -109,6 +111,10 @@ try {
       output(info);
       if (info.missing.length || info.different.length) process.exitCode = 2;
     } else throw Error("See afterburn --help");
+  } else if (cmd === "manifest" && arg && !extra.length) {
+    output((await import("./store.js")).manifest(arg));
+  } else if (cmd === "handoff" && arg && !extra.length) {
+    output((await import("./store.js")).handoffExport(arg));
   } else if (cmd === "mcp" && !arg && !json)
     await (await import("./mcp.js")).serve();
   else {

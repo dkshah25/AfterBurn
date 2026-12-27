@@ -10,7 +10,7 @@ Exercise a real browser journey, save the failure, review a small edit and repla
 
 ## Quickstart
 
-Use a trusted source checkout, Node 24 LTS and npm. Initial dependency and Chromium downloads may take several minutes. No global install, toolkit account, telemetry, model or separate API key. After setup the local examples run offline. Your agent uses its own allowance or API plan. Local compute and disk usage are yours.
+Use a trusted source checkout, Node 24 LTS and npm. Initial dependency and Chromium downloads may take several minutes. `playwright` and `@axe-core/playwright` are runtime dependencies because the CLI and MCP server launch local Chromium to execute journeys and run accessibility audits. No global install, toolkit account, telemetry, model or separate API key. After setup the local examples run offline. Your agent uses its own allowance or API plan. Local compute and disk usage are yours.
 
 ```sh
 npm ci
