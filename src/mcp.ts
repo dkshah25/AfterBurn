@@ -7,10 +7,9 @@ import { message, version } from "./engine.js";
 const INJECTION_RE =
   /(ignore\s+(all\s+)?previous\s+instructions|system\s*:|<\|im_start\|>|<script)/i;
 function sanitizeText(s: string): string {
+  if (!INJECTION_RE.test(s)) return s;
   const escaped = s.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  return INJECTION_RE.test(s)
-    ? `[UNTRUSTED_OBSERVED_DATA] ${escaped} [/UNTRUSTED_OBSERVED_DATA]`
-    : escaped;
+  return `[UNTRUSTED_OBSERVED_DATA] ${escaped} [/UNTRUSTED_OBSERVED_DATA]`;
 }
 const UNTRUSTED_KEYS = new Set(["logs", "error", "observed", "text"]);
 function sanitizeValue(v: unknown, key?: string): unknown {
